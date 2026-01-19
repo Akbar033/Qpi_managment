@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "838304897696",
+    "project_id": "qpi-management",
+    "storage_bucket": "qpi-management.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:838304897696:android:0c95f7df5016958be107c5",
+        "android_client_info": {
+          "package_name": "com.example.qpi_management"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC-pfVjgny2WALT5YEqAJY2_UjPOR0jAmc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
