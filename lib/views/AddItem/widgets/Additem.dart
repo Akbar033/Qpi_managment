@@ -1,10 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qpi_management/viewmodels/Add%20Item%20Vm/AddItemVm.dart';
-import 'package:qpi_management/views/AddItem/widgets/DropDonw.dart';
 
-class AddItemScreen extends StatelessWidget {
+class AddItemScreen extends StatefulWidget {
   const AddItemScreen({super.key});
+
+  @override
+  State<AddItemScreen> createState() => _AddItemScreenState();
+}
+
+class _AddItemScreenState extends State<AddItemScreen> {
+  @override
+  void initState() {
+    Future.microtask(() {
+      // ignore: use_build_context_synchronously
+      context.read<AdditemVM>().getComapnyId();
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -128,15 +141,6 @@ class AddItemScreen extends StatelessWidget {
                             await vm.saveItem(context);
                           },
                         ),
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => DropDownScreen()),
-                          );
-                        },
-                        child: Text('Next screen'),
                       ),
                     ],
                   ),

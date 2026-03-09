@@ -1,7 +1,9 @@
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:qpi_management/services/firestoreservices.dart';
 
 class AdditemVM extends ChangeNotifier {
   final FirebaseFirestore _firebaseFirestore = FirebaseFirestore.instance;
@@ -16,6 +18,26 @@ class AdditemVM extends ChangeNotifier {
     specificationController.add(TextEditingController());
 
     notifyListeners();
+  }
+
+  String adminId = '';
+
+  Future<String?> getComapnyId() async {
+    log('starting id :- $adminId');
+    final curentUserId = FirebaseAuth.instance.currentUser?.uid;
+    if (curentUserId == null) {
+      log('this is $curentUserId');
+      return null;
+    }
+    final id = await Firestoreservices().getFieldFun(
+      'user',
+      curentUserId,
+      'company_id',
+    );
+    adminId = id;
+    log('this is user id:- $adminId');
+    return adminId;
+    log('last return $adminId');
   }
 
   // Save data to Firestore
@@ -45,6 +67,7 @@ class AdditemVM extends ChangeNotifier {
       await _firebaseFirestore.collection('items').add({
         'item': itemController.text.trim(),
         'specifications': specs,
+        'id': adminId,
       });
 
       // 🔴 4. Clear controllers after success
